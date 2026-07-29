@@ -2,6 +2,9 @@ import os
 import json
 import argparse
 from classifier import SupportTicketClassifier, Ticketresults
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # -------------------------------------------------
 # 1. TICKET SAMPLES
@@ -131,10 +134,13 @@ def main():
     elif args.demo:  # User passes --demo ->run all sample tickets
         tickets_to_run = SAMPLE_TICKETS
 
-    else:  # No argument given -> run just first sample ticket
-        tickets_to_run = [SAMPLE_TICKETS[0]]
-        print("Tip: use --demo to run all tickets, or --ticket 'your text'")
-        print("")
+    else:  # No argument given -> ask the user to type a ticket
+        typed_ticket = input("Enter your support ticket text: ").strip()
+        if typed_ticket:
+            tickets_to_run = [{"label": "Custom Ticket", "text": typed_ticket}]
+        else:
+            print("No ticket entered — running the first sample ticket instead.")
+            tickets_to_run = [SAMPLE_TICKETS[0]]
 
     # Step 6: Run the pipeline on each ticket ------------------
     all_results = []
