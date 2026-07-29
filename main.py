@@ -1,7 +1,7 @@
 import os
 import json
 import argparse
-from classifier import SupportTicketClassifier, TicketResult
+from classifier import SupportTicketClassifier, Ticketresults
 
 # -------------------------------------------------
 # 1. TICKET SAMPLES
@@ -49,7 +49,7 @@ RESET = "\033[0m"
 BOLD = "\033[1m"
 
 
-def print_result(result: TicketResult, label: str = ""):
+def print_result(result: Ticketresults, label: str = ""):
 
     #  HEADER -------------------------------------
     print("")
@@ -66,7 +66,7 @@ def print_result(result: TicketResult, label: str = ""):
         print("  Category:         " + result.category)
         print("  Priority:         " + result.priority)
         print("  Sentiment:        " + result.sentiment)
-        print("  Confidence:       " + str(round(result.confidence)*100) + '%')
+        print("  Confidence:       " + str(round(result.confidence*100)) + '%')
         print("  Summary:          " + result.summary)
         print("  Suggested Action: " + result.suggested_action)
         if result.fallback_used:
@@ -90,23 +90,6 @@ def print_result(result: TicketResult, label: str = ""):
 # -------------------------------------------------
 # 3.  ENTRY POINT
 # -------------------------------------------------
-
-
-def main():
-    # Step 1: Setup command line ------------------
-    parser = argparse.ArgumentParser(description="Support Ticket Classifier")
-    parser.add_argument("--ticket", type=str, help="Your ticket text")
-    parser.add_argument("--demo", action="store_true",
-                        help="Run all sample tickets")
-    parser.add_argument("--model", type=str,
-                        default="gpt-4o-mini", help="GPT model name")
-    parser.add_argument("--json", action="store_true",
-                        help="Print output as json")
-
-    args = parser.parse_args()
-
-    # Step 2: Get API key ------------------
-    api_key = os.getenv("OPENAI_API_KEY")
 
 
 def main():
