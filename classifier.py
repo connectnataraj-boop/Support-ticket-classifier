@@ -86,7 +86,7 @@ class LLMGuard:
             matches = pattern.search(text)
             if matches:
                 return True, f"Regex match {matches.group()}"
-            return False, ""
+        return False, ""
 
     def _llm_check(self, text: str) -> tuple[bool, str]:
         prompt = ChatPromptTemplate.from_messages([
