@@ -1,4 +1,5 @@
 import streamlit as st
+import os
 from classifier import SupportTicketClassifier
 
 # =================================================
@@ -119,10 +120,15 @@ def show_result(result):
 
 def main():
 
-    # Read API key from secrets 
-    try:
-        api_key = st.secrets["OPENAI_API_KEY"]
-    except Exception:
+    # Read API key: environment variable first (Azure), then Streamlit secrets (local)
+    api_key = os.environ.get("OPENAI_API_KEY")
+    if not api_key:
+        try:
+            api_key = st.secrets["OPENAI_API_KEY"]
+        except Exception:
+            api_key = None
+
+    if not api_key:
         st.error("API key not configured. Please contact the app owner.")
         return
 
